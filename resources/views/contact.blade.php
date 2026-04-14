@@ -1,13 +1,13 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            Contact
+            {{ __('messages.contact.header') }}
         </h2>
     </x-slot>
 
     <div class="container mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-12">
-            <h2 class="text-4xl font-extrabold text-gray-900">Prenez Contact Avec Nous</h2>
+            <h2 class="text-4xl font-extrabold text-gray-900">{{ __('messages.contact.title') }}</h2>
         </div>
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
             <!-- Form -->
@@ -15,35 +15,35 @@
                 <form class="space-y-6" action="#" method="post">
                     @csrf
                     <div>
-                        <label for="message" class="sr-only">Message</label>
+                        <label for="message" class="sr-only">{{ __('messages.contact.message_placeholder') }}</label>
                         <textarea id="message" name="message" rows="8"
                             class="w-full px-4 py-3 rounded-md bg-gray-100 border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                            placeholder="Votre Message"></textarea>
+                            placeholder="{{ __('messages.contact.message_placeholder') }}"></textarea>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                         <div>
-                            <label for="name" class="sr-only">Nom</label>
+                            <label for="name" class="sr-only">{{ __('messages.contact.name_placeholder') }}</label>
                             <input type="text" name="name" id="name"
                                 class="w-full px-4 py-3 rounded-md bg-gray-100 border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                                placeholder="Votre Nom">
+                                placeholder="{{ __('messages.contact.name_placeholder') }}">
                         </div>
                         <div>
-                            <label for="email" class="sr-only">Email</label>
+                            <label for="email" class="sr-only">{{ __('messages.contact.email_placeholder') }}</label>
                             <input type="email" name="email" id="email"
                                 class="w-full px-4 py-3 rounded-md bg-gray-100 border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                                placeholder="Adresse Email">
+                                placeholder="{{ __('messages.contact.email_placeholder') }}">
                         </div>
                     </div>
                     <div>
-                        <label for="subject" class="sr-only">Sujet</label>
+                        <label for="subject" class="sr-only">{{ __('messages.contact.subject_placeholder') }}</label>
                         <input type="text" name="subject" id="subject"
                             class="w-full px-4 py-3 rounded-md bg-gray-100 border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                            placeholder="Sujet">
+                            placeholder="{{ __('messages.contact.subject_placeholder') }}">
                     </div>
                     <div>
                         <button type="submit"
                             class="px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700">
-                            Envoyer
+                            {{ __('messages.contact.send_button') }}
                         </button>
                     </div>
                 </form>
@@ -61,8 +61,8 @@
                         </svg>
                     </span>
                     <div>
-                        <h3 class="text-lg text-gray-800 font-semibold">Ofppt Centre Mirleft</h3>
-                        <p>Code Postal 85352</p>
+                        <h3 class="text-lg text-gray-800 font-semibold">{{ __('messages.contact.address_title') }}</h3>
+                        <p>{{ __('messages.contact.address_detail') }}</p>
                     </div>
                 </div>
 
@@ -74,7 +74,7 @@
                         </svg>
                     </span>
                     <div>
-                        <h3 class="text-lg text-gray-800 font-semibold">+212 615 15 15 15</h3>
+                        <h3 class="text-lg text-gray-800 font-semibold">{{ __('messages.contact.phone') }}</h3>
                     </div>
                 </div>
 
@@ -86,8 +86,8 @@
                         </svg>
                     </span>
                     <div>
-                        <h3 class="text-lg text-gray-800 font-semibold">support@ofpptmail.com</h3>
-                        <p>Envoyez-nous votre requête à tout moment !</p>
+                        <h3 class="text-lg text-gray-800 font-semibold">{{ __('messages.contact.email_title') }}</h3>
+                        <p>{{ __('messages.contact.email_detail') }}</p>
                     </div>
                 </div>
             </div>

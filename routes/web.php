@@ -3,7 +3,17 @@
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\ProfileController;
 use App\Models\Book;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Route;
+
+Route::get('/lang/{locale}', function (string $locale) {
+    if (in_array($locale, ['en', 'fr'])) {
+        session(['locale' => $locale]);
+        App::setLocale($locale);
+    }
+
+    return redirect()->back();
+})->name('locale.switch');
 
 // 1. الصفحة الرئيسية
 Route::get('/', function () {

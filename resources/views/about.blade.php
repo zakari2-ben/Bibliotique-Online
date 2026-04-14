@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            About
+            {{ __('messages.about.header') }}
         </h2>
     </x-slot>
 
@@ -19,20 +19,18 @@
 
                 <div>
                     <div class="text-base leading-7 text-gray-700 lg:max-w-lg">
-                        <p class="text-base font-semibold leading-7 text-blue-600">Ce que nous faisons</p>
+                        <p class="text-base font-semibold leading-7 text-blue-600">{{ __('messages.about.subtitle') }}</p>
                         <h1 class="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-                            36 personnes talentueuses travaillent pour vous rendre heureux
+                            {{ __('messages.about.title') }}
                         </h1>
 
                         <div class="max-w-xl">
                             <p class="mt-6">
-                                Mollit anim laborum duis au dolor in voluptate velit ess cillum dolore eu lore dsu quality mollit anim laborumuis au dolor in voluptate velit cillum.
+                                {{ __('messages.about.paragraph1') }}
                             </p>
 
                             <p class="mt-8">
-                                Mollit anim laborum.Duis aute irufg dhjkolohr in re voluptate velit esscillumlore eu quife nrulla parihatur.
-                                Excghcepteur signjnt occa cupidatat non inulpadeserunt mollit aboru.
-                                temnthp incididbnt ut labore mollit anim laborum suis aute.
+                                {{ __('messages.about.paragraph2') }}
                             </p>
                         </div>
                     </div>
@@ -40,7 +38,7 @@
                     <div class="mt-10 flex">
                         <a href="{{ route('contact') }}"
                            class="rounded-md bg-blue-600 px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-500">
-                           Contacter nous
+                           {{ __('messages.about.cta_button') }}
                         </a>
                     </div>
                 </div>
