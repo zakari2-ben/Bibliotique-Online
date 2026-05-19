@@ -20,7 +20,7 @@ class BookController extends Controller
     {
         try {
             $book = Book::findOrFail($id);
-            $user = auth()->user() ?? (object)['name' => 'Client Invité', 'email' => 'test@example.com'];
+            $user = auth()->user();
 
             // Préparation des données de l'achat
             $purchaseData = [
@@ -32,7 +32,7 @@ class BookController extends Controller
             ];
 
             // Envoi de l'email
-            Mail::to($user->email ?? 'test@example.com')->send(new BookPurchased($purchaseData));
+            Mail::to($user->email)->send(new BookPurchased($purchaseData));
 
             Log::info('Email de confirmation envoyé pour l\'achat du livre ID: ' . $id);
 

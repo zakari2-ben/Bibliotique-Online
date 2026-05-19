@@ -13,6 +13,7 @@ use App\Http\Controllers\Api\ApiAuthController;
 
 // Auth Routes
 Route::post('/login', [ApiAuthController::class, 'login']);
+Route::post('/register', [ApiAuthController::class, 'register']);
 
 // Public Book Routes
 Route::get('/books', [BookApiController::class, 'index']);
