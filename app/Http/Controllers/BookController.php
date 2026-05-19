@@ -36,7 +36,7 @@ class BookController extends Controller
 
             Log::info('Email de confirmation envoyé pour l\'achat du livre ID: ' . $id);
 
-            return redirect()->back()->with('success', 'Achat réussi ! Un email de confirmation vous a été envoyé.');
+            return redirect()->back()->with('success', 'Un email de confirmation vous a été envoyé.');
         } catch (\Exception $e) {
             Log::error('Erreur lors de l\'achat ou de l\'envoi d\'email: ' . $e->getMessage());
             return redirect()->back()->with('error', 'Une erreur est survenue lors de la validation de votre achat.');
