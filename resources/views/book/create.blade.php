@@ -67,8 +67,14 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-sm font-medium text-gray-700">{{ __('messages.book.label_type') }}</label>
-                                <input type="text" name="type" value="{{ old('type') }}"
-                                    class="mt-1 block w-full rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 p-2.5 border @error('type') border-red-500 @else border-gray-300 @enderror">
+                                <select name="type" class="mt-1 block w-full rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 p-2.5 border @error('type') border-red-500 @else border-gray-300 @enderror">
+                                    <option value="Texte" {{ old('type') == 'Texte' ? 'selected' : '' }}>Texte</option>
+                                    <option value="Audible" {{ old('type') == 'Audible' ? 'selected' : '' }}>Audible</option>
+                                    <option value="E-book" {{ old('type') == 'E-book' ? 'selected' : '' }}>E-book</option>
+                                    <option value="PDF" {{ old('type') == 'PDF' ? 'selected' : '' }}>PDF</option>
+                                    <option value="Vidéo" {{ old('type') == 'Vidéo' ? 'selected' : '' }}>Vidéo</option>
+                                    <option value="Manga" {{ old('type') == 'Manga' ? 'selected' : '' }}>Manga</option>
+                                </select>
                                 @error('type')
                                     <p class="text-red-600 text-xs mt-1 font-medium">{{ $message }}</p>
                                 @enderror
@@ -81,6 +87,20 @@
                                 @error('categorie')
                                     <p class="text-red-600 text-xs mt-1 font-medium">{{ $message }}</p>
                                 @enderror
+                            </div>
+                        </div>
+
+                        <div class="col-span-2">
+                            <label class="block text-sm font-medium text-gray-700">{{ __('messages.search.tags') }}</label>
+                            <div class="mt-2 grid grid-cols-2 sm:grid-cols-4 gap-2">
+                                @foreach ($allTags as $tag)
+                                    <label class="inline-flex items-center">
+                                        <input type="checkbox" name="tags[]" value="{{ $tag->id }}"
+                                            {{ in_array($tag->id, old('tags', [])) ? 'checked' : '' }}
+                                            class="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                                        <span class="ml-2 text-sm text-gray-600">{{ $tag->name }}</span>
+                                    </label>
+                                @endforeach
                             </div>
                         </div>
 
