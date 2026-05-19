@@ -21,4 +21,9 @@ class Book extends Model
         'editeur',
         'categorie'
     ];
+
+    public function tags()
+    {
+        return $this->belongsToMany(Tag::class);
+    }
 }

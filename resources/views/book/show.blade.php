@@ -59,6 +59,15 @@
                                 <li>{{ __('messages.search.by_author', ['author' => $book->auteur]) }}</li>
                                 <li class="list-disc list-inside">{{ $book->type }}</li>
                             </ul>
+                            @if ($book->tags->count() > 0)
+                                <div class="mt-4 flex flex-wrap gap-2">
+                                    @foreach ($book->tags as $tag)
+                                        <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800">
+                                            {{ $tag->name }}
+                                        </span>
+                                    @endforeach
+                                </div>
+                            @endif
                         </div>
                     </div>
 
