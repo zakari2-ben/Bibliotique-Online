@@ -15,7 +15,7 @@ Route::get('/lang/{locale}', function (string $locale) {
     return redirect()->back();
 })->name('locale.switch');
 
-// 1. الصفحة الرئيسية
+// 1.  index
 Route::get('/', function () {
     $categories = Book::select('categorie')
         ->distinct()
@@ -27,17 +27,17 @@ Route::get('/', function () {
     return view('index', compact('categories'));
 })->name('home');
 
-// 2. صفحات ثابتة
+// 2.  contact & about costant page 
 Route::get('/contact', function () { return view('contact'); })->name('contact');
 Route::get('/about', function () { return view('about'); })->name('about');
 
-// 3. عرض الكتب والبحث (للجميع)
-// هاد الرابط هو اللي بغيتي: /book/index
+// 3. affichage les livres tout les users (public)
 Route::get('/book/index', [BookController::class, 'index'])->name('book.index');
 Route::get('/books/{id}/details', [BookController::class, 'show'])->name('book.show');
 Route::get('/search', [BookController::class, 'search'])->name('book.search');
+Route::post('/books/{id}/purchase', [BookController::class, 'purchase'])->name('book.purchase');
 
-// 4. Dashboard (مع جلب الـ Categories)
+// 4. Dashboard et les categories 
 Route::get('/dashboard', function () {
     $categories = Book::select('categorie')
         ->distinct()
@@ -46,21 +46,20 @@ Route::get('/dashboard', function () {
         ->orderBy('categorie', 'asc')
         ->pluck('categorie');
 
-    // تصحيح المسار للي قلتي ليا قبيلة
     return view('.dashboard', compact('categories'));
 })->middleware(['auth', 'verified'])->name('dashboard');
 
-// 5. روابط المستخدم (Auth)
+// 5.  auth et les liens de user  
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-// 6. روابط الأدمين (CRUD)
+// 6.  CRUD pour Admin 
 Route::middleware(['auth', 'admin'])->group(function () {
-    // استعملنا 'book' بالمفرد باش يبقاو الروابط منسجمين
-    Route::resource('book', BookController::class)->except(['index', 'show']);
+
+Route::resource('book', BookController::class)->except(['index', 'show']);
 });
 
 require __DIR__.'/auth.php';

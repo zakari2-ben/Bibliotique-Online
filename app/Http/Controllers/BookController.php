@@ -7,9 +7,40 @@ use App\Http\Requests\UpdateBookRequest;
 use App\Models\Book;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\BookPurchased;
 
 class BookController extends Controller
 {
+    /**
+     * Simulation d'un achat de livre et envoi d'email.
+     */
+    public function purchase(Request $request, $id)
+    {
+        try {
+            $book = Book::findOrFail($id);
+            $user = auth()->user() ?? (object)['name' => 'Client Invité', 'email' => 'test@example.com'];
+
+            // Préparation des données de l'achat
+            $purchaseData = [
+                'customer_name' => $user->name,
+                'book_title'    => $book->designation,
+                'price'         => $book->prix,
+                'purchase_date' => now()->format('d/m/Y H:i'),
+                'order_number'  => 'CMD-' . strtoupper(uniqid()),
+            ];
+
+            // Envoi de l'email
+            Mail::to($user->email ?? 'test@example.com')->send(new BookPurchased($purchaseData));
+
+            Log::info('Email de confirmation envoyé pour l\'achat du livre ID: ' . $id);
+
+            return redirect()->back()->with('success', 'Achat réussi ! Un email de confirmation vous a été envoyé.');
+        } catch (\Exception $e) {
+            Log::error('Erreur lors de l\'achat ou de l\'envoi d\'email: ' . $e->getMessage());
+            return redirect()->back()->with('error', 'Une erreur est survenue lors de la validation de votre achat.');
+        }
+    }
 
     // Display a listing of the resource.
 
