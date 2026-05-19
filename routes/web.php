@@ -35,7 +35,6 @@ Route::get('/about', function () { return view('about'); })->name('about');
 Route::get('/book/index', [BookController::class, 'index'])->name('book.index');
 Route::get('/books/{id}/details', [BookController::class, 'show'])->name('book.show');
 Route::get('/search', [BookController::class, 'search'])->name('book.search');
-Route::post('/books/{id}/purchase', [BookController::class, 'purchase'])->name('book.purchase');
 
 // 4. Dashboard et les categories 
 Route::get('/dashboard', function () {
@@ -54,6 +53,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    Route::post('/books/{id}/purchase', [BookController::class, 'purchase'])->name('book.purchase');
 });
 
 // 6.  CRUD pour Admin 
