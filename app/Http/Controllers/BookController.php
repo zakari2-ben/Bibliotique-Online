@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreBookRequest;
 use App\Http\Requests\UpdateBookRequest;
 use App\Models\Book;
+use App\Models\Tag;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -86,7 +87,8 @@ class BookController extends Controller
 
     public function create()
     {
-        return view('book.create');
+        $allTags = Tag::orderBy('name', 'asc')->get();
+        return view('book.create', compact('allTags'));
     }
 
 
@@ -116,6 +118,12 @@ class BookController extends Controller
 
             // Enregistrer le livre dans la base de données
             $book->save();
+
+            // Synchroniser les tags
+            if ($request->has('tags')) {
+                $book->tags()->sync($request->tags);
+            }
+
             Log::info('New book created : id ' . $book->id . '-title:' . $book->designation);
 
             // Rediriger vers la liste des livres avec un message de succès
@@ -129,7 +137,7 @@ class BookController extends Controller
 
     public function show(string $id)
     {
-        $book = Book::findOrFail($id);
+        $book = Book::with('tags')->findOrFail($id);
         return view('book.show', compact('book'));
     }
 
@@ -137,8 +145,9 @@ class BookController extends Controller
 
     public function edit(string $id)
     {
-        $book = Book::findOrFail($id);
-        return view('book.edit', compact('book'));
+        $book = Book::with('tags')->findOrFail($id);
+        $allTags = Tag::orderBy('name', 'asc')->get();
+        return view('book.edit', compact('book', 'allTags'));
     }
 
 
@@ -200,6 +209,14 @@ class BookController extends Controller
 
             // Mettre à jour le livre avec les données validées et les éventuelles modifications de l’image
             $book->update($data);
+
+            // Synchroniser les tags
+            if ($request->has('tags')) {
+                $book->tags()->sync($request->tags);
+            } else {
+                $book->tags()->detach();
+            }
+
             Log::info('Book updated successfully where id : ' . $id);
 
             // Rediriger vers la liste des livres avec un message de succès
@@ -311,9 +328,8 @@ class BookController extends Controller
     public function search(Request $request)
     {
         try {
-            $query = Book::query();
+            $query = Book::with('tags');
 
-            // Utiliser 'categorie' au lieu de 'category'
             $categories = Book::select('categorie')
                 ->distinct()
                 ->whereNotNull('categorie')
@@ -321,30 +337,20 @@ class BookController extends Controller
                 ->orderBy('categorie', 'asc')
                 ->pluck('categorie');
 
-            // Tags
-            $allTags = Book::select('tags')
-                ->whereNotNull('tags')
-                ->where('tags', '!=', '')
-                ->get()
-                ->pluck('tags')
-                ->flatMap(function ($tags) {
-                    return explode(',', $tags);
-                })
-                ->map(function ($tag) {
-                    return trim($tag);
-                })
-                ->unique()
-                ->sort()
-                ->values();
+            // Tags (Many-to-Many)
+            $allTags = Tag::orderBy('name', 'asc')->get();
 
             // Recherche
             if ($request->filled('search')) {
-                $query->where('designation', 'like', '%' . $request->search . '%')
-                    ->orWhere('description', 'like', '%' . $request->search . '%')
-                    ->orWhere('auteur', 'like', '%' . $request->search . '%');
+                $search = $request->search;
+                $query->where(function ($q) use ($search) {
+                    $q->where('designation', 'like', '%' . $search . '%')
+                        ->orWhere('description', 'like', '%' . $search . '%')
+                        ->orWhere('auteur', 'like', '%' . $search . '%');
+                });
             }
 
-            // Filtre par categorie (pas category)
+            // Filtre par categorie
             if ($request->filled('category')) {
                 $query->where('categorie', $request->category);
             }
@@ -354,10 +360,13 @@ class BookController extends Controller
                 $query->whereIn('type', $request->type);
             }
 
-            // Filtre par tags
+            // Filtre par tags (Many-to-Many)
             if ($request->filled('tags')) {
-                foreach ($request->tags as $tag) {
-                    $query->where('tags', 'like', '%' . $tag . '%');
+                $tagIds = $request->tags;
+                foreach ($tagIds as $tagId) {
+                    $query->whereHas('tags', function ($q) use ($tagId) {
+                        $q->where('tags.id', $tagId);
+                    });
                 }
             }
 
