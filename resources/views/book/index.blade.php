@@ -8,7 +8,7 @@
     <div class="py-24 bg-white">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
             @if (session('success'))
-                <div class="text-center bg-green-50 border border-green-200 text-green-600 px-4 py-3 rounded relative mb-4">
+                <div dusk="success-message" class="text-center bg-green-50 border border-green-200 text-green-600 px-4 py-3 rounded relative mb-4">
                     {{ session('success') }}
                 </div>
             @endif
