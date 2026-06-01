@@ -2,32 +2,37 @@
 
 namespace Tests\Browser;
 
+use App\Models\Book;
 use App\Models\User;
-use Illuminate\Foundation\Testing\DatabaseMigrations;
+use Illuminate\Support\Facades\Hash;
 use Laravel\Dusk\Browser;
 use Tests\DuskTestCase;
 
 class CreateBookTest extends DuskTestCase
 {
-    use DatabaseMigrations;
-
-    public function setUp(): void
-    {
-        parent::setUp();
-
-        $this->seed();
-    }
-
     /**
      * Teste la creation reelle d'un livre par un administrateur.
      */
     public function test_admin_can_create_book(): void
     {
-        $admin = User::factory()->create([
-            'role' => 'admin',
-        ]);
+        Book::query()
+            ->where('designation', 'like', 'Le Petit Prince Dusk%')
+            ->delete();
 
-        $bookTitle = 'Le Petit Prince Dusk ' . now()->format('YmdHis');
+        $this->ensureBaselineBooksExist();
+
+        $admin = User::query()->updateOrCreate(
+            ['email' => 'dusk-admin@biblio.test'],
+            [
+                'name' => 'Dusk Admin',
+                'password' => Hash::make('password'),
+                'role' => 'admin',
+                'email_verified_at' => now(),
+            ],
+        );
+
+        $booksCountBeforeCreation = Book::count();
+        $bookTitle = 'Le Petit Prince Dusk ' . now()->format('YmdHis') . '-' . uniqid();
 
         $this->browse(function (Browser $browser) use ($admin, $bookTitle) {
             $browser->loginAs($admin)
@@ -48,6 +53,8 @@ class CreateBookTest extends DuskTestCase
                 ->assertSee($bookTitle);
         });
 
+        $this->assertSame($booksCountBeforeCreation + 1, Book::count());
+
         $this->assertDatabaseHas('books', [
             'designation' => $bookTitle,
             'auteur' => 'Antoine de Saint-Exupery',
@@ -58,5 +65,14 @@ class CreateBookTest extends DuskTestCase
             'categorie' => 'Fable',
             'cover' => 'default-book.png',
         ]);
+    }
+
+    private function ensureBaselineBooksExist(): void
+    {
+        $missingBooksCount = max(0, 40 - Book::count());
+
+        if ($missingBooksCount > 0) {
+            Book::factory()->count($missingBooksCount)->create();
+        }
     }
 }
